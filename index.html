@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내게 맞는 직무</title>
+<meta name="description" content="나와 비슷한 조건의 직원들이 어떤 직무에서 만족했는지 비교하는 IBM HR Analytics 대시보드">
+<style>
+:root{--navy:#182e3e;--muted:#627282;--text:#172e3d;--line:#dce3e8;--green:#34795e;--green-dark:#235b46;--light:#edf5f0;--bg:#f3f5f7;--white:#fff;--shadow:0 2px 8px rgba(24,46,62,.045);font-family:system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--text);font-size:15px}*{box-sizing:border-box}body{margin:0;background:var(--bg)}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #4d966f;outline-offset:3px}button:disabled{opacity:.6;cursor:not-allowed}[hidden]{display:none!important}.topbar{height:68px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 30px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.075em;font-size:20px}.brand-accent{color:#a8dbc4}.brand-mark{width:26px;height:26px;display:flex;align-items:flex-end;gap:3px;border-radius:5px;padding:4px;background:#416d5e}.brand-mark i{width:4px;background:#d3efe1;border-radius:1px;height:8px}.brand-mark i:nth-child(2){height:13px}.brand-mark i:nth-child(3){height:18px}.header-right{display:flex;gap:20px;align-items:center;font-size:13px}.dataset-name{color:#d3dce0}.source-status{display:flex;gap:7px;align-items:center;font-weight:600;color:#cfdbdf;white-space:nowrap}.source-status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e6af58}.source-status.ready:before{background:#8ce0ab}.source-status.failed:before{background:#f1a0a0}.app{display:grid;grid-template-columns:minmax(270px,25%) minmax(0,1fr);min-height:calc(100vh - 68px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 24px 28px;align-self:start;position:sticky;top:0;max-height:100vh;overflow:auto}.side-heading{display:flex;align-items:center;justify-content:space-between}.side-heading h2{font-size:20px;margin:0;font-weight:750}.text-button{border:0;background:transparent;color:var(--green);font-weight:650;font-size:13px;padding:6px}.side-intro{color:var(--muted);font-size:13px;line-height:1.6;margin:7px 0 20px}fieldset{padding:0;border:0;margin:0 0 21px}fieldset+fieldset{border-top:1px solid var(--line);padding-top:17px}legend{float:left;width:100%;font-size:15px;font-weight:750;margin-bottom:12px;display:block}legend+*{clear:both}.field{display:grid;gap:9px}.double{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}label{display:block;font-size:13px;font-weight:620;color:#526270;margin-bottom:11px}select{display:block;width:100%;height:36px;margin-top:5px;border:1px solid #d6dfe4;border-radius:5px;padding:0 28px 0 10px;appearance:none;background:#f8fafb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%235b6d79' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;color:#253d4c;font-size:14px;min-width:0}select:disabled{opacity:.55}input[type=range]{accent-color:var(--green);width:100%;margin:10px 0 1px;display:block;height:18px}output{float:right;font-weight:700;color:var(--green-dark)}.range-label{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;font-weight:400}.field-note{font-weight:400;font-size:11px;color:#84919a;margin-left:5px}.priority{margin-bottom:12px}.radio-list{display:grid;gap:7px}.radio-list label{font-size:14px;display:flex;gap:8px;align-items:center;padding:10px 9px;margin:0;border:1px solid var(--line);border-radius:5px;color:var(--text);background:#fff;cursor:pointer}.radio-list label:has(input:checked){border-color:#6ea68c;background:#edf5ef;color:#245e49;font-weight:700}.radio-list input{accent-color:var(--green);margin:0}.method{color:#5d6b78;font-size:12px;line-height:1.65;border-top:1px solid var(--line);padding-top:14px}.method summary{font-weight:700;cursor:pointer}.method p{margin:7px 0 0}.main{padding:27px 28px 30px;min-width:0;max-width:1600px;width:100%}.main-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:17px}.main-heading h1{margin:0 0 6px;font-size:27px;font-weight:780;letter-spacing:-.04em}.main-heading p{margin:0;color:var(--muted);font-size:14px}.outline-button{background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px 11px;color:#4a606b;font-size:13px;font-weight:600;white-space:nowrap}.refresh-icon{font-size:16px;margin-right:4px}.active-conditions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 14px;min-height:25px}.chip{font-size:12px;color:#49616f;background:#e8edf0;padding:5px 9px;border-radius:4px;max-width:100%;overflow-wrap:anywhere}.chip.metric-chip{background:#e2f0e9;color:#236a4e;font-weight:650}.hero{display:flex;align-items:center;justify-content:space-between;gap:22px;background:linear-gradient(115deg,#e8f2ec,#e1eee7);border:1px solid #c6ddce;border-radius:12px;padding:24px 28px;min-height:178px;overflow:hidden}.hero h2{font-size:33px;letter-spacing:-.04em;color:#214d3b;margin:9px 0 0;line-height:1.22}.hero-label{font-size:13px;font-weight:700;color:#3c745c}.english-role{font-size:14px;color:#577868;margin:4px 0 15px}.hero-reason{font-size:15px;color:#315b49;margin:0;line-height:1.6;font-weight:600}.sample-note{margin:4px 0 0;color:#657a6b;font-size:12px}.hero-right{flex-shrink:0}.rate-ring{--ring:0deg;width:135px;height:135px;border-radius:50%;background:conic-gradient(#357d5e var(--ring),#ceded4 0);display:grid;place-items:center}.rate-ring>div{width:113px;height:113px;border-radius:50%;background:#e6f1e9;display:flex;flex-direction:column;justify-content:center;align-items:center}.rate-ring strong{font-size:31px;line-height:1.2;letter-spacing:-.05em;color:#285b46;font-variant-numeric:tabular-nums}.rate-ring span{font-size:12px;color:#557967}.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:15px 0}.kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 17px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}.kpi span{font-size:13px;color:var(--muted);font-weight:600}.kpi strong{font-size:26px;line-height:1.12;font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.kpi small{font-size:12px;color:var(--muted);line-height:1.4}.charts-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:15px;align-items:stretch}.panel{border:1px solid var(--line);border-radius:9px;background:#fff;padding:17px 18px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}.panel-head h2{font-size:17px;letter-spacing:-.025em;margin:0 0 5px}.panel-head p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}.mini-select{display:flex;gap:6px;align-items:center;margin:0;min-width:0}.mini-select select{font-size:12px;height:30px;margin:0;width:auto;min-width:66px}.mini-select span{font-size:11px;white-space:nowrap}.chart-key{display:flex;gap:7px;align-items:center;color:var(--muted);font-size:11px;margin-bottom:12px;flex-wrap:wrap}.chart-key i{display:inline-block}.key-bar{width:15px;height:9px;background:#6c9f89;border-radius:2px}.key-mark{width:3px;height:12px;border-left:2px dashed #41586a;margin-left:8px}.ranking-list{display:grid;gap:6px}.rank-row{display:block;border:1px solid transparent;border-radius:5px;background:transparent;text-align:left;width:100%;padding:7px 7px;color:var(--text)}.rank-row:hover{background:#f1f6f3}.rank-row.active{background:#eaf3ed;border-color:#d2e5d9}.rank-top{display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:13px;font-weight:650;margin-bottom:6px}.rank-top small{color:#71808d;font-weight:500;font-size:11px;margin-left:4px}.rank-percent{font-weight:750;color:#2c7458;white-space:nowrap;font-variant-numeric:tabular-nums}.bar-track{position:relative;height:10px;border-radius:3px;background:#e9edf0;overflow:visible}.bar-fill{height:100%;border-radius:3px;background:#87b39f;min-width:0}.rank-row.active .bar-fill{background:#418b6b}.benchmark{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed #42596a;z-index:1}.profile-list{display:grid;gap:18px;padding:5px 0 12px}.profile-metric .profile-title{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:7px;font-size:14px;font-weight:600}.profile-title strong{font-size:16px;color:#445f6d;font-variant-numeric:tabular-nums}.profile-metric.active .profile-title strong,.profile-metric.active .profile-title span{color:var(--green);font-weight:750}.profile-metric .bar-track{height:13px}.profile-metric .bar-fill{background:#94adbd}.profile-metric.active .bar-fill{background:#418b6b}.profile-count{color:var(--muted);font-size:11px;margin-top:5px}.panel-note{color:#637583;font-size:12px;line-height:1.6;margin:12px 0}.insight{background:#f0f5f1;border-radius:6px;padding:12px 13px;color:#345d49;font-size:13px;line-height:1.7}.lower-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:15px;margin-top:15px}.histogram{display:flex;align-items:flex-end;gap:5px;min-height:155px;padding:15px 4px 0;overflow-x:auto}.hist-bin{flex:1;min-width:38px;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:5px;height:150px}.hist-bin span{font-size:11px;color:var(--muted);white-space:nowrap}.hist-bar{width:80%;background:#659882;border-radius:4px 4px 0 0;min-height:0}.hist-bar.zero{background:#dfe6e2}.hist-bin small{font-size:10px;color:#6c7a85;text-align:center;min-height:24px;line-height:1.3}.table-wrap{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;white-space:nowrap}th{background:#f0f3f5;color:#526575;font-weight:650;padding:9px 10px;text-align:left}td{padding:9px 10px;border-bottom:1px solid #edf0f2;color:#344c5c}.heat-cell{text-align:center;border:3px solid #fff;min-width:45px;border-radius:5px;font-weight:650;font-variant-numeric:tabular-nums}.matrix-role{border:0;background:none;padding:0;text-align:left;color:#294857;font:inherit;cursor:pointer}.matrix-role:hover{text-decoration:underline}.matrix-role.selected{color:var(--green-dark);font-weight:750}.employee-detail{margin-top:15px}.employee-detail td,.employee-detail th{font-size:13px}.pagination{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:12px;color:var(--muted);font-size:12px}.page-btn{border:1px solid var(--line);border-radius:5px;background:#fff;color:#365566;padding:7px 10px}.empty-text{font-size:13px;color:#687b88;padding:24px 8px;text-align:center;line-height:1.6}.site-footer{font-size:12px;color:#6c7c88;margin:21px 2px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;line-height:1.6}.site-footer p{width:100%;margin:0}.site-footer a,.error-panel a{color:var(--green-dark);text-decoration:underline;text-underline-offset:3px}.loading-panel,.error-panel{min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:10px;text-align:center;padding:28px}.loading-panel h2,.error-panel h2{font-size:20px;margin:16px 0 4px}.loading-panel p,.error-panel p{color:var(--muted);font-size:14px;max-width:520px;line-height:1.6}.loader{width:36px;height:36px;border-radius:50%;border:4px solid #e1eae5;border-top-color:var(--green);animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}.primary-button{background:var(--navy);color:#fff;border:none;border-radius:6px;padding:10px 20px;margin:10px 0}
+@media(min-width:1600px){.app{grid-template-columns:350px minmax(0,1fr)}.main{max-width:1800px}}
+@media(max-width:1100px){.app{grid-template-columns:270px minmax(0,1fr)}.sidebar{padding:20px 16px}.main{padding:23px 18px}.charts-grid,.lower-grid{grid-template-columns:1fr}.rank-top{font-size:14px}.hero h2{font-size:27px}}
+@media(max-width:700px){.topbar{height:58px;padding:0 15px}.brand{font-size:16px}.brand-mark{width:22px;height:22px}.dataset-name{display:none}.source-status{font-size:11px}.app{display:flex;flex-direction:column}.sidebar{position:static;max-height:none;width:100%;padding:20px 18px;border:0;border-bottom:1px solid var(--line)}.main{padding:20px 13px}.main-heading{align-items:flex-start;gap:8px}.main-heading h1{font-size:23px}.main-heading p{font-size:12px}.outline-button{font-size:0;padding:8px 10px}.refresh-icon{font-size:19px;margin:0}.hero{padding:18px;gap:8px}.hero h2{font-size:24px}.hero-reason{font-size:13px}.english-role{margin-bottom:10px;font-size:12px}.rate-ring{width:100px;height:100px}.rate-ring>div{width:84px;height:84px}.rate-ring strong{font-size:25px}.rate-ring span{font-size:10px}.kpi-grid{gap:6px}.kpi{padding:11px 9px}.kpi span,.kpi small{font-size:10px}.kpi strong{font-size:20px}.panel{padding:14px 11px}.panel-head h2{font-size:16px}.site-footer{display:block}.site-footer a{display:block;margin:5px 0}}
+@media(prefers-reduced-motion:reduce){.loader{animation:none}}
+
+.topbar{height:60px}.topbar button{color:white;font-size:14px}.header-right{gap:12px}
+.sidebar{padding:20px 22px}.main{padding:22px}.work,.priority{border-top:1px solid var(--line);padding-top:15px;margin-top:14px;margin-bottom:0}
+#age,.sex button{border:1px solid #d6dfe4;border-radius:6px;height:36px;width:100%;background:#f8fafb;color:var(--navy);padding:0 9px}#age{display:block;margin-top:5px}.sex{display:flex;gap:5px;margin-top:5px}.sex button[aria-pressed=true]{background:var(--green);color:white}.double label{margin-bottom:5px}.double{margin-bottom:10px}label{font-size:14px}
+#weights input{accent-color:var(--tone);margin:5px 0}#weights output{color:var(--navy)}#stack{height:17px;border-radius:4px;overflow:hidden;display:flex;margin:14px 0}#legend{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:12px;margin-bottom:16px}#legend div{display:flex;gap:5px;align-items:center}#legend i{width:9px;height:9px;border-radius:50%}#legend b{margin-left:auto}
+.hero{min-height:130px;padding:22px 26px}.english-role{margin-bottom:0}#sample{color:#275b47;text-align:right;line-height:1.9;font-size:14px}.kpi{border-top:3px solid #4c8d75;gap:10px;padding:20px}.kpi:nth-child(2){border-top-color:#608ab6}.kpi:nth-child(3){border-top-color:#b38747}.kpi strong{font-size:clamp(24px,2.5vw,40px)}.kpi span{font-size:15px}.kpi small,.profile-count,.panel-head p,.rank-top small{font-size:13px}.rank-top{font-size:14px}.rank-row{padding:8px}.rank-row .bar-track{display:block}.ranking-list{gap:4px}.bar-fill{display:block}.profile-list{gap:22px}.insight{font-size:14px}.hist-bin small{font-size:12px}.hist-bin{min-width:55px}.histogram{min-height:185px}.hist-bin{height:160px}.method{font-size:13px}.brand{white-space:nowrap}
+@media(max-width:700px){.main{padding:12px}.header-right{gap:2px}.brand{font-size:13px;gap:4px}.topbar{padding:0 8px}.source-status{font-size:10px}.topbar button{font-size:12px;padding:4px}.hero{padding:14px;flex-wrap:wrap}#sample{text-align:left}.kpi{padding:10px 6px}.kpi span{font-size:12px}.kpi small{font-size:11px}.kpi strong{font-size:20px}.sidebar{padding:16px}.brand-mark{display:none}}
+:root{--bg:#f3f6f9;--green:#087e72;--green-dark:#08685f;--line:#e6ecf0;--shadow:0 6px 24px #203c5210;--text:#162e3e}
+body{letter-spacing:-.025em}.topbar{background:white;color:#142f40;height:66px;border-bottom:1px solid var(--line)}.brand{letter-spacing:-.04em;font-size:21px;gap:9px}.brand-accent{color:#088476}.brand-mark{border-radius:50%;background:conic-gradient(#0e857a 70%,#b2eadd 70%);position:relative;width:29px;height:29px}.brand-mark:after{content:'';position:absolute;inset:6px;background:white;border-radius:50%}.brand-mark i{display:none}.topbar button{color:#375664;background:#f0f5f7;padding:8px 15px;border-radius:30px}.topbar button:hover{background:#dcebed}.source-status{color:#376060}.source-status.ready:before{background:#0d9983}
+.sidebar{border:0;padding:24px;scrollbar-width:thin}.main{padding:24px}.work,.priority{padding-top:20px}legend{font-size:17px}select,#age,.sex button{border-radius:13px;background-color:#f4f7f9;border:1px solid transparent;height:39px}.sex button{border-radius:24px}.mini-select select{border-radius:22px;font-size:13px}.hero{display:grid;grid-template-columns:1fr minmax(210px,34%);position:relative;isolation:isolate;border:0;border-radius:30px;background:radial-gradient(ellipse at 91% 125%,#168c82,transparent 54%),linear-gradient(116deg,#122a40,#114554);padding:30px 4%;gap:0;box-shadow:0 12px 28px #122e4018;margin-bottom:22px;color:white}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse 32% 76% at 83% 46%,transparent 0 13px,#a7efea21 14px,transparent 15px);mask-image:linear-gradient(90deg,transparent 24%,black 90%)}
+.hero-label{color:#85f4d4;font-weight:650;font-size:14px}.hero h2{font-size:clamp(30px,3vw,48px);color:white;margin:6px 0}.english-role{color:#c0dbe3;font-size:16px;letter-spacing:.01em}#sample{text-align:left;color:#d6e5ec;margin-top:5px}.kpi-grid{grid-template-columns:auto auto;justify-content:start;gap:clamp(16px,3vw,50px);margin:26px 0 0}.kpi{padding:0;border:0;background:none;box-shadow:none;gap:6px}.kpi span,.kpi small{color:#cae2e8;font-size:14px}.kpi small{font-size:12px;color:#b2ced4}.kpi strong{color:white;font-size:28px;font-weight:650}
+#dial{display:grid;justify-items:center;align-content:center;gap:10px}#dial:empty{display:none}.circle{width:clamp(176px,15vw,232px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;position:relative;background:#103b48;box-shadow:0 0 0 9px #ffffff09,0 0 0 10px #b7ffed28,0 18px 50px #03162236}.circle:before{content:'';position:absolute;inset:0;background:conic-gradient(#63ecc5 var(--progress),#ffffff20 0);border-radius:50%;mask:radial-gradient(closest-side,transparent 87%,black 88%)}.circle strong{font-size:clamp(34px,3.2vw,52px);letter-spacing:-.055em}.circle span{font-size:15px;color:#a8efdf}#dial small{color:#dbfcf5;margin-top:7px}
+.panel{border:0;border-radius:25px;padding:24px}.charts-grid,.lower-grid{gap:20px}.panel-head h2{font-size:19px}.panel-head p,.chart-key{font-size:13px}.ranking-list{gap:4px}.rank-row{padding:11px 14px 12px 52px;border-radius:18px;position:relative}.rank-row.active{border-color:transparent;background:#e4f7f1}.num{position:absolute;left:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;background:#edf3f6;border-radius:50%;width:31px;height:31px;font-size:14px;color:#536c7b}.active .num{background:#087e72;color:white}.rank-percent{color:#07695f}.bar-track,.bar-fill,.hist-bar{border-radius:16px}.rank-row .bar-track{height:7px}.bar-fill{background:#99bebf}.rank-row.active .bar-fill{background:#0d9b84}.profile-metric .bar-track{height:11px}.insight{border-radius:16px;background:#ecf8f6}.wheel{display:flex;align-items:center;gap:16px;margin:20px 0}#stack{height:auto;width:40%;max-width:125px;aspect-ratio:1;border-radius:50%;mask:radial-gradient(closest-side,transparent 60%,black 62%);margin:0}#legend{flex:1;grid-template-columns:1fr;margin:0;font-size:13px}.page-btn{border-radius:20px}.hist-bar{background:#2e998b}.heat-cell{border-radius:11px}.table-wrap{border-radius:14px}.lower-grid,.employee-detail{margin-top:20px}
+@media(max-width:1100px){.hero{grid-template-columns:1fr 170px;padding:24px 18px}.circle{width:150px}.sidebar{padding:16px}.kpi-grid{gap:16px}.kpi span{font-size:13px}.kpi strong{font-size:23px}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:22px}.hero:before{opacity:.4}.kpi-grid{justify-content:space-between}.main{padding:14px}.panel{padding:18px}.brand{font-size:14px}.topbar button{font-size:12px;padding:7px}.topbar{height:56px}.header-right{gap:5px}.rank-row{padding-right:6px}.rank-top{font-size:13px}.circle{width:165px}}
+.topbar{justify-content:flex-end;height:52px}</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="header-right"><button id="reset" class="text-button">초기화</button><button id="refresh" class="text-button">새로고침</button><span id="sourceStatus" class="source-status" role="status">데이터 연결 중</span></div>
+</header>
+<div class="app">
+<aside class="sidebar">
+ <form id="filters" onsubmit="return false">
+<div class="double field"><label>나이<input id="age" type="number" min="0" step="1" placeholder="상관없음"></label><div><label>성별</label><div class="sex"><button type="button" data-sex="Male" aria-pressed="false">남</button><button type="button" data-sex="Female" aria-pressed="false">여</button></div></div></div>
+<label>전공<select id="field"><option value="">상관없음</option></select></label>
+<label>총 근무경력<select id="career"><option value="">상관없음</option></select></label>
+<fieldset class="work">
+<legend>희망 근무조건</legend>
+ <label for="dept">부서<select id="dept" disabled><option value="">전체 부서</option></select></label>
+ <label for="salary">최소 월급여 <output id="salaryOut">상관없음</output><input type="range" min="0" max="20000" step="500" value="0" id="salary"><div class="range-label"><span>제한 없음</span><span id="maxSalary">$20,000</span></div></label>
+ <label for="travel">출장 빈도<select id="travel" disabled><option value="">상관없음</option></select></label>
+ <label for="overtime">야근 여부<select id="overtime" disabled><option value="">상관없음</option></select></label>
+ <label for="distance">최대 출퇴근 거리 <output id="distanceOut">상관없음</output><input type="range" min="0" max="30" value="0" id="distance"><div class="range-label"><span>제한 없음</span><span id="maxDistance">30</span></div></label>
+ </fieldset>
+ <fieldset class="priority"><legend>만족도별 중요도</legend><div id="weights"></div><div class="wheel"><div id="stack"></div><div id="legend"></div></div></fieldset>
+</form><details class="method"><summary>추천 기준 보기</summary>입력한 나이와 경력은 정확히 일치해야 하며, 선택한 조건을 모두 충족하는 직원만 집계합니다. 성별 버튼을 다시 누르면 선택이 해제됩니다. 현 직무에서 일한 연수와 직무몰입 점수는 각각 평균입니다. 예상 만족도는 네 항목별 3점 이상 응답 비율에 중요도를 반영한 가중평균입니다. 결측치는 항목별로 제외하며, 동점이면 인원이 많은 직무가 먼저 표시됩니다.</details>
+</aside><main class="main">
+<div id="loading" class="loading-panel" role="status"><span class="loader"></span><h2>Google Sheets 연결 중</h2><p>원본의 직원 데이터를 직접 불러오고 있습니다.</p></div>
+<div id="error" class="error-panel" hidden><h2>데이터를 불러오지 못했습니다.</h2><p id="errorMessage"></p><button type="button" class="primary-button" id="retry">다시 연결</button><a id="sourceLinkError" target="_blank" rel="noopener">원본 시트 확인</a></div>
+<section id="results" hidden>
+ <section class="hero"><div><span id="caption" class="hero-label"></span><h2 id="bestJob"></h2><p id="bestJobEn" class="english-role"></p><div id="sample"></div>
+<div class="kpi-grid" id="cards" aria-live="polite"></div></div><div id="dial"></div></section>
+<div class="charts-grid">
+  <article class="panel ranking">
+   <header class="panel-head"><div><h2>직무별 추천 순위 TOP 4</h2><p id="rankSubtitle">만족 비율 · 클릭하여 상세 비교</p></div></header>
+   <div class="chart-key">예상 만족도 순 · 직무를 눌러 비교하세요</div><div id="ranking" class="ranking-list"></div>
+  </article>
+  <article class="panel profile">
+   <header class="panel-head"><div><h2>만족도 프로필</h2><p id="selectedRole">추천 직무 선택</p></div></header>
+   <div id="profile" class="profile-list"></div>
+   <p class="panel-note">막대는 3점 이상 응답 비율, 점선은 해당 직무 전체의 비율입니다.</p><div class="insight" id="comparisonText"></div>
+  </article>
+ </div>
+ <div class="lower-grid">
+  <article class="panel distribution">
+   <header class="panel-head"><div><h2>유사 직원 분포</h2><p id="distSubtitle">선택 직무의 유사 직원</p></div><label class="mini-select" for="distMetric"><select id="distMetric"><option value="salary">월급여</option><option value="age">나이</option><option value="career">총 근무경력</option><option value="tenure">현 직무 근속연수</option><option value="involve">직무몰입도</option></select></label></header>
+   <div id="histogram" class="histogram" role="img" aria-label="유사 직원의 값 분포"></div>
+  </article>
+  <article class="panel sat-matrix">
+   <header class="panel-head"><div><h2>직무별 만족도 비교</h2><p>색이 진할수록 만족 비율이 높습니다.</p></div></header>
+   <div class="table-wrap" id="matrix"></div>
+  </article>
+ </div>
+ <article class="panel employee-detail">
+   <header class="panel-head"><div><h2>유사 직원 상세 데이터</h2><p id="detailSubtitle">선택한 직무에 해당하는 직원</p></div><div class="table-actions"><label class="mini-select" for="sortDetail"><select id="sortDetail"><option value="id">직원 ID</option><option value="salary">월급여 높은 순</option><option value="metric">가중 만족 점수순</option></select></label></div></header>
+   <div class="table-wrap" id="detail"></div>
+   <div class="pagination" id="pagination"></div>
+ </article>
+ <footer class="site-footer"><a id="sourceLink" target="_blank" rel="noopener">IBM HR Analytics · Google Sheets</a><span>근속연수와 몰입도는 유사 직원의 현재 평균이며 예상 만족도는 집단 응답 기반 추정치입니다.</span></footer>
+</section>
+</main>
+</div>
+<script>
+/* Direct, deterministic filtering and observed rates. No employee records bundled. */
+(function(root){
+"use strict";
+const aliases={tenure:["근속년수(현재직무)","YearsInCurrentRole","근속연수(현재직무)"],involve:["직무몰입","직무몰입도","JobInvolvement"],
+ id:["직원ID","직원id","직원번호","EmployeeNumber","EmployeeID"],age:["나이","Age"],gender:["성별","Gender"],education:["학력","Education"],field:["전공","EducationField"],career:["총근무년수","TotalWorkingYears","총근무연수"],dept:["부서","Department"],job:["직무","직업","JobRole"],salary:["월급여","MonthlyIncome","월급","월급여액"],travel:["출장빈도","BusinessTravel"],overtime:["야근여부","OverTime"],distance:["출퇴근거리","DistanceFromHome"],jobSat:["직무만족도","JobSatisfaction"],envSat:["업무환경만족도","EnvironmentSatisfaction"],wlb:["일삶균형만족도","일생활균형만족도","일과삶의균형만족도","워라밸","WorkLifeBalance"],relSat:["동료관계만족도","RelationshipSatisfaction"],attrition:["이직","Attrition"]
+};
+const METRICS={jobSat:"직무만족도",envSat:"업무환경만족도",wlb:"일삶균형만족도",relSat:"동료관계만족도"};
+const norm=s=>String(s??"").trim().toLowerCase().replace(/[\s_()\-·/\uFEFF]/g,"");
+const numeric=new Set(["age","involve","tenure","career","salary","distance",...Object.keys(METRICS)]);
+const num=v=>v==null||String(v).trim()===""?null:Number.isFinite(Number(String(v).replace(/[$,]/g,"")))?Number(String(v).replace(/[$,]/g,"")):null;
+function records(headers,rows){
+ const indexes={};
+ for(const [key,names] of Object.entries(aliases)){
+  const i=headers.findIndex(h=>names.some(n=>norm(n)===norm(h)));
+  if(i>=0)indexes[key]=i;
+ }
+ const must=["tenure","involve","id","age","gender","field","career","dept","job","salary","travel","overtime","distance",...Object.keys(METRICS)];
+ const missing=must.filter(k=>indexes[k]===undefined);
+ if(missing.length)throw Error("시트의 데이터 열을 찾을 수 없습니다: "+missing.map(k=>aliases[k][0]).join(", "));
+ const mapped=rows.map((row,i)=>{
+  const r={};for(const [key,j] of Object.entries(indexes)){const v=row[j];r[key]=numeric.has(key)?num(v):String(v??"").trim()}
+  return r;
+ }).filter(r=>r.id&&r.job);
+ if(!mapped.length)throw Error("직원 데이터가 비어 있습니다.");
+ return mapped;
+}
+function filter(rows,c){return rows.filter(r=>['age','gender','career','field','dept','travel','overtime'].every(k=>!c[k]||String(r[k])===c[k])&&(!+c.salary||r.salary>=+c.salary)&&(!+c.distance||r.distance!=null&&r.distance<=+c.distance))}
+function stat(rows,k){let v=rows.filter(r=>r[k]>=1&&r[k]<=4),n=v.length,m=v.filter(r=>r[k]>=3).length;return {n,k:m,rate:n?m/n:null}}
+function mean(rows,k){let a=rows.map(r=>r[k]).filter(Number.isFinite);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null}
+function score(rows,w){let sum=0,total=0;for(let k of Object.keys(METRICS)){let v=stat(rows,k).rate;if(v!=null){sum+=v*w[k];total+=w[k]}}return total?sum/total:null}
+function summarize(rows,matched,w){return [...new Set(matched.map(r=>r.job))].map(job=>{let group=matched.filter(r=>r.job===job);return {job,rows:group,allRows:rows.filter(r=>r.job===job),n:group.length,rate:score(group,w)}}).filter(r=>r.rate!=null).sort((a,b)=>b.rate-a.rate||b.n-a.n||a.job.localeCompare(b.job))}
+function parseCSV(text){
+ const rows=[];let row=[],field="",quoted=false;
+ text=text.replace(/^\uFEFF/,"");
+ for(let i=0;i<text.length;i++){const c=text[i];
+ if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else quoted=false}else field+=c}
+ else if(c==='"'&&field==="")quoted=true;
+ else if(c===","){row.push(field);field=""}
+ else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(field);rows.push(row);row=[];field=""}else field+=c}
+ if(field!==""||row.length){row.push(field);rows.push(row)}
+ return rows.filter(r=>r.some(x=>x.trim()!==""));
+}
+function parseGviz(data){
+ if(!data||data.status==="error")throw Error(data?.errors?.[0]?.detailed_message||data?.errors?.[0]?.message||"Google Sheets 응답 오류");
+ const t=data.table;if(!t)throw Error("Google Sheets에 데이터가 없습니다.");
+ let headers=t.cols.map(c=>c.label||c.id||"");let rows=t.rows.map(r=>r.c.map(x=>x?.v??null));
+ if(!headers.some(h=>aliases.job.some(v=>norm(v)===norm(h)))&&rows[0]?.some(h=>aliases.job.some(v=>norm(v)===norm(h))))headers=rows.shift();
+ return records(headers,rows);
+}
+function parseSheetCSV(text){const [header,...rows]=parseCSV(text);if(!header)throw Error("원본 데이터가 비어 있습니다.");return records(header,rows)}
+const api={score,mean,METRICS,records,filter,stat,summarize,parseCSV,parseGviz,parseSheetCSV};
+if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.CareerAnalysis=api;
+})(typeof globalThis==="undefined"?this:globalThis);
+
+</script>
+<script>
+"use strict";
+const A=CareerAnalysis, $=id=>document.getElementById(id);
+const SOURCE="https://docs.google.com/spreadsheets/d/1ezVX8CuAOnp07PdeSxoLL6-GeNhf0EbjrXgXw3nn7bY/edit?gid=0#gid=0";
+const SHEET_BASE="https://docs.google.com/spreadsheets/d/1ezVX8CuAOnp07PdeSxoLL6-GeNhf0EbjrXgXw3nn7bY";
+const jobs={"Sales Executive":"영업 관리","Research Scientist":"연구원","Laboratory Technician":"실험실 기술자","Manufacturing Director":"제조 부문 책임자","Healthcare Representative":"헬스케어 담당자","Manager":"관리자","Sales Representative":"영업 담당자","Research Director":"연구 책임자","Human Resources":"인사 담당자"};
+const terms={Male:"남성",Female:"여성",Sales:"영업부","Research & Development":"연구개발부","Human Resources":"인사부",Travel_Rarely:"가끔 출장",Travel_Frequently:"자주 출장","Non-Travel":"출장 없음",Non_Travel:"출장 없음",Yes:"예",No:"아니오","Life Sciences":"생명과학",Medical:"의학",Marketing:"마케팅","Technical Degree":"기술계열",Other:"기타"};
+const edu={1:"1 · 고등학교 이하",2:"2 · 대학 교육",3:"3 · 학사",4:"4 · 석사",5:"5 · 박사"};
+const count=n=>Number(n).toLocaleString("ko-KR"),pct=v=>v===null||!Number.isFinite(v)?"—":(v*100).toLocaleString("ko-KR",{maximumFractionDigits:1})+"%",dollars=v=>v===null||!Number.isFinite(v)?"—":"$"+count(v);
+const jobLabel=v=>jobs[v]||v,pretty=(k,v)=>k==="education"?(edu[v]||v):k==="overtime"?(v==="Yes"?"야근 있음":v==="No"?"야근 없음":v):terms[v]||v;
+let data=[],matched=[],ranked=[],selected=null,page=0,loading=false,requestId=0;
+const PAGE=8;
+function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
+function clear(node){node.replaceChildren()}
+function status(state,text){$("sourceStatus").className="source-status "+state;$("sourceStatus").textContent=text}
+function setLinks(){for(const id of ["sourceLink","sourceLinkError"])$(id).href=SOURCE}
+setLinks();
+function jsonp(){
+ return new Promise((resolve,reject)=>{
+  const callback="__careerSheet_"+Date.now()+Math.floor(Math.random()*1000);
+  const node=document.createElement("script");let done=false;
+  const cleanup=()=>{clearTimeout(timer);node.remove();delete window[callback]};
+  const fail=msg=>{if(done)return;done=true;cleanup();reject(Error(msg))};
+  window[callback]=r=>{if(done)return;done=true;cleanup();try{resolve(A.parseGviz(r))}catch(e){reject(e)}};
+  const timer=setTimeout(()=>fail("Google Sheets 응답 시간이 초과되었습니다."),14000);
+  node.onerror=()=>fail("Google Sheets 스크립트 연결이 실패했습니다.");
+  node.src=SHEET_BASE+"/gviz/tq?gid=0&headers=1&tqx="+encodeURIComponent("out:json;responseHandler:"+callback)+"&_="+Date.now();
+  document.head.appendChild(node);
+ });
+}
+async function directCSV(){
+ const abort=new AbortController();const timer=setTimeout(()=>abort.abort(),8500);
+ try{const res=await fetch(SHEET_BASE+"/export?format=csv&gid=0",{cache:"no-store",signal:abort.signal,credentials:"omit"});
+ if(!res.ok)throw Error("원본 응답 오류 "+res.status);
+ const text=await res.text();if(/^\s*<!doctype|^\s*<html/i.test(text))throw Error("원본 시트에 직접 접근할 수 없습니다.");
+ return A.parseSheetCSV(text);
+ }finally{clearTimeout(timer)}
+}
+async function loadData(){
+ if(loading)return;loading=true;const id=++requestId;
+ $("loading").hidden=false;$("error").hidden=true;$("results").hidden=true;$("refresh").disabled=true;status("","데이터 연결 중");
+ try{
+ // Google Visualization's JSONP protocol bypasses browser CORS while still querying the original Sheet.
+ // Try the direct CSV endpoint only if needed; no CSV is saved or shipped.
+ let rows;try{rows=await jsonp()}catch(e){try{rows=await directCSV()}catch(e2){throw Error(e.message+" 원본 데이터 연결을 확인해주세요.")}}
+ if(id!==requestId)return;
+ data=rows;populate();$("loading").hidden=true;$("results").hidden=false;status("ready",count(data.length)+"명 · 연결됨");update();
+ }catch(e){if(id!==requestId)return;$("loading").hidden=true;$("error").hidden=false;status("failed","연결 실패");$("errorMessage").textContent=e.message+" 시트가 링크를 가진 모든 사용자에게 공개되어 있는지 확인해 주세요."}
+ finally{if(id===requestId){loading=false;$("refresh").disabled=false}}
+}
+function options(id,values,formatter,first){
+ const select=$(id);const old=select.value;clear(select);select.append(new Option(first,""));
+ for(const val of values)select.append(new Option(formatter(val),String(val)));
+ if([...select.options].some(o=>o.value===old))select.value=old;
+ select.disabled=false;
+}
+function unique(key){return [...new Set(data.map(r=>r[key]).filter(v=>v!==null&&v!==""))].sort((a,b)=>typeof a==="number"?a-b:String(a).localeCompare(String(b)))}
+const keys=Object.keys(A.METRICS),colors=['#497ac0','#30998c','#d69c45','#9271bf'],short=['직무','업무환경','워라밸','동료'];
+let gender='';
+keys.forEach((k,i)=>{
+ const l=el('label','',A.METRICS[k]),o=el('output'),v=el('input');o.id=k+'Out';v.type='range';v.min=1;v.max=5;v.step=1;v.id=k;v.defaultValue=[5,2,3,4][i];v.value=v.defaultValue;l.style.setProperty('--tone',colors[i]);l.append(o,v);$('weights').append(l)
+});
+document.querySelectorAll('[data-sex]').forEach(b=>b.onclick=()=>{gender=gender===b.dataset.sex?'':b.dataset.sex;update()});
+function populate(){
+ for(let k of ['field','dept','travel','overtime'])options(k,unique(k),v=>k==='field'&&v==='Human Resources'?'인적자원관리':pretty(k,v),'상관없음');
+ const years=unique('career');options('career',Array.from({length:years.at(-1)-years[0]+1},(_,i)=>i+years[0]),v=>v+'년','상관없음');
+ for(let k of ['salary','distance']){let n=unique(k).at(-1);if(k==='salary')n=Math.ceil(n/500)*500;$(k).max=n;$(k==='salary'?'maxSalary':'maxDistance').textContent=k==='salary'?dollars(n):n}
+}
+function criteria(){const c={gender};for(let k of ['age','field','career','dept','travel','overtime','salary','distance'])c[k]=$(k).value;for(let k of keys)c[k]=+$(k).value;return c}
+function update(){
+ let c=criteria(),sum=keys.reduce((a,k)=>a+c[k],0);
+ document.querySelectorAll('[data-sex]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sex===gender)));
+ clear($('stack'));let end=0;$('stack').style.background='conic-gradient('+sharesForWheel()+')';function sharesForWheel(){return keys.map((k,i)=>{const start=end;end+=100*c[k]/sum;return colors[i]+' '+start+'% '+end+'%'}).join(',')}clear($('legend'));
+ let shares=keys.map(k=>100*c[k]/sum),rounded=shares.map(Math.floor);
+ [...keys.keys()].sort((i,j)=>(shares[j]-rounded[j])-(shares[i]-rounded[i])).slice(0,100-rounded.reduce((a,b)=>a+b,0)).forEach(i=>rounded[i]++);
+ keys.forEach((k,i)=>{$(k+'Out').textContent=c[k]+'/5';let part=el('div'),label=el('div'),dot=el('i');part.style.width=shares[i]+'%';dot.style.background=part.style.background=colors[i];label.append(dot,short[i],el('b','',rounded[i]+'%'));$('legend').append(label)});
+ $('salaryOut').textContent=+c.salary?dollars(+c.salary)+' 이상':'상관없음';$('distanceOut').textContent=+c.distance?c.distance+' 이하':'상관없음';
+ if(!data.length)return;
+ matched=A.filter(data,c);ranked=A.summarize(data,matched,c);selected=ranked[0]?.job||null;page=0;renderRanking(c);renderSelected(c);renderMatrix(c)
+}
+function bar(rate,baseline){const wrap=el("div","bar-track");const fill=el("div","bar-fill");fill.style.width=((rate??0)*100)+"%";wrap.append(fill);if(baseline!==null&&Number.isFinite(baseline)){const mark=el("span","benchmark");mark.style.left=Math.min(99.7,baseline*100)+"%";mark.title="전체 동일 직무 "+pct(baseline);wrap.append(mark)}return wrap}
+function selectJob(job){selected=job;page=0;let c=criteria();renderRanking(c);renderSelected(c);renderMatrix(c)}
+function renderRanking(c){
+ const node=$('ranking');clear(node);$('rankSubtitle').textContent=count(matched.length)+'명 · '+ranked.length+'개 직무';
+ if(!ranked.length)node.append(el('div','empty-text','일치하는 직무가 없습니다.'));
+ ranked.slice(0,4).forEach((r,i)=>{
+ let b=el('button','rank-row'+(selected===r.job?' active':'')),head=el('div','rank-top'),name=el('span','',jobLabel(r.job));b.append(el('span','num',String(i+1)));
+ name.append(el('small','',count(r.n)+'명'));head.append(name,el('span','rank-percent',pct(r.rate)));b.append(head,bar(r.rate,null));b.title=r.job+' · '+r.n+'명';b.setAttribute('aria-pressed',String(selected===r.job));b.onclick=()=>selectJob(r.job);node.append(b)})
+}
+function renderSelected(c){
+ let r=ranked.find(t=>t.job===selected),node=$('profile');clear(node);clear($('cards'));clear($('dial'));$('comparisonText').hidden=!r;
+ $('caption').textContent=r?(r===ranked[0]?'추천 직무':'선택한 직무 · '+(ranked.indexOf(r)+1)+'위'):'검색 결과';
+ $('bestJob').textContent=r?jobLabel(r.job):'조건에 맞는 직무가 없습니다';
+ $('bestJobEn').textContent=r?r.job:'입력 조건을 줄이거나 초기화해 주세요.';
+ $('sample').textContent=r?'이 직무의 유사 직원 '+count(r.n)+'명 · 전체 '+count(r.allRows.length)+'명':'';
+ $('selectedRole').textContent=r?jobLabel(r.job):'';
+ if(r){
+ for(let [key,title,unit] of [['tenure','현 직무 평균 근속연수','년'],['involve','평균 직무몰입도',' / 4'],['score','예상 만족도','']]){
+ let value=rows=>key==='score'?A.score(rows,c):A.mean(rows,key),fmt=v=>v==null?'—':key==='score'?pct(v):v.toFixed(1)+unit;
+ if(key==='score'){
+ let ring=el('div','circle');ring.style.setProperty('--progress',100*r.rate+'%');ring.append(el('span','',title),el('strong','',pct(r.rate)));$('dial').append(ring,el('small','','동일 직무 전체 '+fmt(value(r.allRows))));continue}
+ let x=el('article','kpi');x.append(el('span','',title),el('strong','',fmt(value(r.rows))),el('small','','동일 직무 전체 '+fmt(value(r.allRows))));$('cards').append(x)
+ }
+ keys.forEach((k,i)=>{const s=A.stat(r.rows,k),base=A.stat(r.allRows,k),item=el('div','profile-metric'),title=el('div','profile-title');title.append(el('span','',A.METRICS[k]),el('strong','',pct(s.rate)));let track=bar(s.rate,base.rate);track.firstChild.style.background=colors[i];item.append(title,track,el('div','profile-count',s.n+'명 중 '+s.k+'명 만족 · 동일 직무 전체 '+pct(base.rate)));node.append(item)});
+ $('comparisonText').textContent='예상 만족도 '+pct(r.rate)+'는 네 가지 만족도 비율에 왼쪽에서 선택한 중요도를 반영한 결과입니다.'
+ }else node.append(el('div','empty-text','비교할 응답이 없습니다.'));
+ renderHistogram();renderDetail()
+}
+function renderHistogram(){
+ const root=$("histogram");clear(root);
+ const r=ranked.find(x=>x.job===selected),key=$("distMetric").value==="metric"?criteria().metric:$("distMetric").value;
+ $("distSubtitle").textContent=r?jobLabel(r.job)+" · 유사 직원 "+count(r.rows.length)+"명":"선택된 직무 없음";
+ if(!r){root.append(el("p","empty-text","표시할 분포가 없습니다."));return}
+ const vals=r.rows.map(x=>x[key]).filter(Number.isFinite);if(!vals.length){root.append(el("p","empty-text","값이 없습니다."));return}
+ let bins=[];
+ if(key==="involve"){bins=[1,2,3,4].map(i=>({label:i+"점",n:vals.filter(x=>x===i).length}))}
+ else{
+ const size=key==="salary"?2000:key==="tenure"?2:5;const min=Math.floor(Math.min(...vals)/size)*size,max=Math.ceil((Math.max(...vals)+1)/size)*size;
+ for(let low=min;low<max;low+=size){const high=low+size;const label=key==="salary"?dollars(low)+"~":low+"~"+(high-1);bins.push({label,n:vals.filter(x=>x>=low&&x<high).length})}
+ }
+ const maxCount=Math.max(1,...bins.map(b=>b.n));
+ for(const b of bins){const box=el("div","hist-bin");box.title=b.label+" : "+b.n+"명";box.append(el("span","",String(b.n)));const bar=el("div","hist-bar"+(!b.n?" zero":""));bar.style.height=(b.n/maxCount*100)+"px";box.append(bar,el("small","",b.label));root.append(box)}
+}
+function renderMatrix(c){
+ const node=$("matrix");clear(node);if(!ranked.length){node.append(el("p","empty-text","비교할 직무가 없습니다."));return}
+ const t=el("table"),h=el("thead"),tr=el("tr");for(const x of ["직무","직무만족","환경","워라밸","동료"])tr.append(el("th","",x));h.append(tr);t.append(h);const body=el("tbody");
+ for(const r of ranked){const row=el("tr");const td=el("td");const b=el("button","matrix-role"+(r.job===selected?" selected":""),jobLabel(r.job));b.type="button";b.onclick=()=>selectJob(r.job);td.append(b);row.append(td);
+ for(const key of Object.keys(A.METRICS)){const s=A.stat(r.rows,key);const cell=el("td","heat-cell",pct(s.rate));cell.style.background=s.rate===null?"#f0f3f4":"rgba(48,125,91,"+(0.10+0.64*s.rate)+")";cell.style.color=s.rate>=.65?"#fff":"#234c3b";cell.title=count(s.n)+"명 중 "+count(s.k)+"명 만족";row.append(cell)}body.append(row)}
+ t.append(body);node.append(t)
+}
+function renderDetail(){
+ const node=$("detail"),pagination=$("pagination");clear(node);clear(pagination);
+ const r=ranked.find(x=>x.job===selected),c=criteria();
+ $("detailSubtitle").textContent=r?jobLabel(r.job)+" · 유사 직원 "+count(r.rows.length)+"명":"선택된 직무 없음";
+ if(!r){node.append(el("p","empty-text","표시할 유사 직원이 없습니다."));return}
+ const list=[...r.rows],sort=$("sortDetail").value;
+ list.sort((a,b)=>sort==="salary"?(b.salary??-1)-(a.salary??-1):sort==="metric"?(A.score([b],c)??-1)-(A.score([a],c)??-1):a.id.localeCompare(b.id,undefined,{numeric:true}));
+ const pages=Math.max(1,Math.ceil(list.length/PAGE));page=Math.min(page,pages-1);
+ const table=el("table"),h=el("thead"),tr=el("tr");
+ for(const x of ["직원 ID","나이","월급여","총 경력","현 직무 근속","몰입도","가중 만족 점수"])tr.append(el("th","",x));h.append(tr);table.append(h);const body=el("tbody");
+ for(const x of list.slice(page*PAGE,(page+1)*PAGE)){const row=el("tr");for(const v of [x.id,x.age===null?"—":x.age+"세",dollars(x.salary),x.career===null?"—":x.career+"년",x.tenure==null?"—":x.tenure+"년",x.involve==null?"—":x.involve+" / 4",pct(A.score([x],c))])row.append(el("td","",v));body.append(row)}
+ table.append(body);node.append(table);
+ const prev=el("button","page-btn","이전");prev.type="button";prev.disabled=page===0;prev.onclick=()=>{page--;renderDetail()};
+ const next=el("button","page-btn","다음");next.type="button";next.disabled=page>=pages-1;next.onclick=()=>{page++;renderDetail()};
+ pagination.append(el("span","",count(page*PAGE+1)+"–"+count(Math.min(list.length,(page+1)*PAGE))+" / "+count(list.length)+"명"),prev,next);
+}
+$("filters").addEventListener("input",update);
+$("reset").onclick=()=>{$("filters").reset();gender="";$("distMetric").value="salary";$("sortDetail").value="id";update()};
+$("distMetric").onchange=renderHistogram;$("sortDetail").onchange=()=>{page=0;renderDetail()};
+$("refresh").onclick=loadData;$("retry").onclick=loadData;
+update();loadData();
+
+</script>
+</body>
+</html>
